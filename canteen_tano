@@ -67,4 +67,4 @@ print("Ana items:", ana.get("items"))
 # makeDiscount(10) remembers the discount percentage of 10% and Ana's cart remembers its private items list.
 
 # 2. Why does adding Juice to Ben's cart not change Ana's cart?
-# because Ben and Ana have separate carts.
+# because each time makeCart() is called, it creates a new private items list.
