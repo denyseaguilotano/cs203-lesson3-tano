@@ -1,0 +1,70 @@
+def makeDiscount(percent):
+    def discount(price):
+        return price - (price * percent / 100)
+
+    return discount
+
+def makeCart(owner):
+
+    items = []
+
+    def add(name, price):
+        items.append({"name": name, "price": price})
+
+    def count():
+        return len(items)
+
+    def total(discount=None):
+        prices = list(map(
+            lambda item: discount(item["price"]) if discount else item["price"],
+            items
+        ))
+
+        return sum(prices)
+    
+    def cheapestFirst():
+        sorted_items = sorted(items, key=lambda item: item["price"])
+        return list(map(lambda item: item["name"], sorted_items))
+
+    def under(limit):
+        filtered_items = list(filter(
+            lambda item: item["price"] < limit,
+            items
+        ))
+
+        return list(map(lambda item: item["name"], filtered_items))
+    return {
+        "add": add,
+        "count": count,
+        "total": total,
+        "cheapestFirst": cheapestFirst,
+        "under": under
+    }
+
+ana = makeCart("Ana")
+
+ana["add"]("Rice", 20)
+ana["add"]("Adobo", 60)
+ana["add"]("Lumpia", 25)
+ana["add"]("Juice", 30)
+
+print("Ana count:", ana["count"]())
+print("Ana total:", ana["total"]())
+print("Ana total with 10% discount:", ana["total"](makeDiscount(10)))
+print("Ana total with 20% discount:", ana["total"](makeDiscount(20)))
+print("Ana cheapest first:", ana["cheapestFirst"]())
+print("Ana items under 30:", ana["under"](30))
+
+ben = makeCart("Ben")
+ben["add"]("Juice", 30)
+
+print("Ben total:", ben["total"]())
+print("Ana count after Ben's cart:", ana["count"]())
+print("Ana items:", ana.get("items"))
+
+#QUESTIONS
+# 1. What is inside the "backpack" of makeDiscount(10), and of Ana's cart?
+# makeDiscount(10) remembers the discount percentage of 10% and Ana's cart remembers its private items list.
+
+# 2. Why does adding Juice to Ben's cart not change Ana's cart?
+# because Ben and Ana have separate carts.
